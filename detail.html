@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products – NovaTech</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background: #f4f6fb; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    .navbar-brand span { color: #4fc3f7; }
+
+    /* Page header */
+    .page-header {
+      background: linear-gradient(135deg, #0a0f1e 0%, #0d2462 100%);
+      color: #fff;
+      padding: 56px 0 36px;
+    }
+
+    /* Filter sidebar */
+    .filter-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #e9ecef;
+      padding: 1.4rem;
+    }
+    .filter-card h6 {
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #6c757d;
+      margin-bottom: .75rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid #f1f3f5;
+    }
+    .price-range { accent-color: #0d6efd; }
+
+    /* Product cards */
+    .product-card {
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+      height: 100%;
+    }
+    .product-card:hover {
+      box-shadow: 0 12px 32px rgba(13,110,253,.12);
+      transform: translateY(-5px);
+    }
+    .product-card .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+    .badge-pos {
+      position: absolute; top: 12px; left: 12px;
+    }
+    .wishlist-btn {
+      position: absolute; top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s, color .2s;
+    }
+    .wishlist-btn:hover { background: #ffe0e0; color: #dc3545; }
+    .star-rating i { font-size: .78rem; }
+    .card-body { padding: 1.1rem; }
+
+    /* Sort bar */
+    .sort-bar {
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: 12px;
+      padding: .75rem 1rem;
+    }
+
+    /* Pagination */
+    .page-item.active .page-link { background-color: #0d6efd; border-color: #0d6efd; }
+    .page-link { color: #0d6efd; }
+
+    /* Category pills */
+    .category-pill {
+      display: inline-block;
+      padding: .35rem 1rem;
+      border-radius: 50px;
+      border: 1.5px solid #dee2e6;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: all .2s;
+      background: #fff;
+      color: #495057;
+    }
+    .category-pill:hover,
+    .category-pill.active {
+      background: #0d6efd;
+      border-color: #0d6efd;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">Nova<span>Tech</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="detail.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="product.html">Featured</a></li>
+        <li class="nav-item"><a class="nav-link" href="checkout.html">Checkout</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <a href="checkout.html" class="btn btn-outline-light btn-sm position-relative">
+          <i class="bi bi-cart3"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+        </a>
+        <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0" style="--bs-breadcrumb-divider-color: rgba(255,255,255,.4);">
+        <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active text-white">All Products</li>
+      </ol>
+    </nav>
+    <h1 class="fw-bold fs-2">Browse Our Catalog</h1>
+    <p class="mb-4 opacity-75">1,200+ premium products across all categories</p>
+    <!-- Category pills -->
+    <div class="d-flex flex-wrap gap-2">
+      <span class="category-pill active" onclick="setActive(this)">All</span>
+      <span class="category-pill" onclick="setActive(this)">Laptops</span>
+      <span class="category-pill" onclick="setActive(this)">Smartphones</span>
+      <span class="category-pill" onclick="setActive(this)">Audio</span>
+      <span class="category-pill" onclick="setActive(this)">Wearables</span>
+      <span class="category-pill" onclick="setActive(this)">Accessories</span>
+      <span class="category-pill" onclick="setActive(this)">Gaming</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- ── FILTER SIDEBAR ── -->
+    <div class="col-lg-3">
+
+      <!-- Search -->
+      <div class="filter-card mb-3">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" class="form-control border-start-0 ps-0" placeholder="Search products..." />
+        </div>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-card mb-3">
+        <h6>Price Range</h6>
+        <input type="range" class="form-range price-range" min="0" max="3000" value="1500"
+          oninput="document.getElementById('priceVal').textContent='$0 – $'+this.value" />
+        <div class="d-flex justify-content-between small text-muted">
+          <span>$0</span>
+          <span id="priceVal" class="fw-semibold text-primary">$0 – $1500</span>
+          <span>$3000</span>
+        </div>
+      </div>
+
+      <!-- Brand -->
+      <div class="filter-card mb-3">
+        <h6>Brand</h6>
+        <div class="form-check mb-1"><input class="form-check-input" type="checkbox" checked id="b1"><label class="form-check-label small" for="b1">NovaTech (38)</label></div>
+        <div class="form-check mb-1"><input class="form-check-input" type="checkbox" id="b2"><label class="form-check-label small" for="b2">Apple (54)</label></div>
+        <div class="form-check mb-1"><input class="form-check-input" type="checkbox" id="b3"><label class="form-check-label small" for="b3">Samsung (41)</label></div>
+        <div class="form-check mb-1"><input class="form-check-input" type="checkbox" id="b4"><label class="form-check-label small" for="b4">Sony (22)</label></div>
+        <div class="form-check mb-1"><input class="form-check-input" type="checkbox" id="b5"><label class="form-check-label small" for="b5">Dell (19)</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="b6"><label class="form-check-label small" for="b6">Other (83)</label></div>
+      </div>
+
+      <!-- Rating -->
+      <div class="filter-card mb-3">
+        <h6>Customer Rating</h6>
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="radio" name="rating" id="r4" checked>
+          <label class="form-check-label small" for="r4">
+            <i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+            &amp; Up
+          </label>
+        </div>
+        <div class="form-check mb-1">
+          <input class="form-check-input" type="radio" name="rating" id="r3">
+          <label class="form-check-label small" for="r3">
+            <i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+            <i class="bi bi-star-fill text-warning"></i>
+            &amp; Up
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="rating" id="rAll">
+          <label class="form-check-label small" for="rAll">All Ratings</label>
+        </div>
+      </div>
+
+      <!-- Availability -->
+      <div class="filter-card mb-3">
+        <h6>Availability</h6>
+        <div class="form-check mb-1"><input class="form-check-input" type="checkbox" checked id="inStock"><label class="form-check-label small" for="inStock">In Stock (198)</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="onSale"><label class="form-check-label small" for="onSale">On Sale (43)</label></div>
+      </div>
+
+      <button class="btn btn-outline-secondary w-100 btn-sm">
+        <i class="bi bi-x-circle me-1"></i>Clear All Filters
+      </button>
+    </div>
+
+    <!-- ── PRODUCT GRID ── -->
+    <div class="col-lg-9">
+
+      <!-- Sort bar -->
+      <div class="sort-bar d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+        <span class="small text-muted">Showing <strong>1–6</strong> of <strong>257</strong> results</span>
+        <div class="d-flex align-items-center gap-2">
+          <label class="small fw-semibold text-muted mb-0">Sort by:</label>
+          <select class="form-select form-select-sm" style="width:auto;">
+            <option>Most Popular</option>
+            <option>Newest First</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Top Rated</option>
+          </select>
+          <div class="btn-group btn-group-sm ms-1" role="group">
+            <button type="button" class="btn btn-primary"><i class="bi bi-grid"></i></button>
+            <button type="button" class="btn btn-outline-secondary"><i class="bi bi-list-ul"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards row 1 -->
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-sm-6 col-xl-4">
+          <div class="product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=200&fit=crop" class="card-img-top" alt="Laptop">
+              <span class="badge bg-danger badge-pos">-20%</span>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <small class="text-muted">Laptops</small>
+              <h6 class="fw-bold mb-1 mt-1">ProBook Ultra X1</h6>
+              <p class="text-muted small mb-2" style="line-height:1.4;">Intel Core Ultra 9, 16GB LPDDR5, 512GB NVMe SSD, 14" OLED</p>
+              <div class="d-flex align-items-center gap-1 star-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+                <span class="text-muted ms-1" style="font-size:.78rem;">(128)</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <span class="fw-bold text-primary fs-5">$999</span>
+                  <small class="text-muted text-decoration-line-through ms-1">$1,249</small>
+                </div>
+                <a href="product.html" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-cart-plus me-1"></i>Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-sm-6 col-xl-4">
+          <div class="product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=200&fit=crop" class="card-img-top" alt="Phone">
+              <span class="badge bg-success badge-pos">New</span>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <small class="text-muted">Smartphones</small>
+              <h6 class="fw-bold mb-1 mt-1">NovaSphere 15 Pro</h6>
+              <p class="text-muted small mb-2" style="line-height:1.4;">6.7" ProMotion AMOLED, 200MP camera, 5000mAh, IP68</p>
+              <div class="d-flex align-items-center gap-1 star-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span class="text-muted ms-1" style="font-size:.78rem;">(342)</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fw-bold text-primary fs-5">$849</span>
+                <a href="product.html" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-cart-plus me-1"></i>Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-sm-6 col-xl-4">
+          <div class="product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=200&fit=crop" class="card-img-top" alt="Headphones">
+              <span class="badge bg-warning text-dark badge-pos">Hot Deal</span>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <small class="text-muted">Audio</small>
+              <h6 class="fw-bold mb-1 mt-1">SoundPeak ANC Pro</h6>
+              <p class="text-muted small mb-2" style="line-height:1.4;">40dB active noise-cancelling, 30hr battery, Hi-Res Audio certified</p>
+              <div class="d-flex align-items-center gap-1 star-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star text-warning"></i>
+                <span class="text-muted ms-1" style="font-size:.78rem;">(89)</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <span class="fw-bold text-primary fs-5">$299</span>
+                  <small class="text-muted text-decoration-line-through ms-1">$349</small>
+                </div>
+                <a href="product.html" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-cart-plus me-1"></i>Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-sm-6 col-xl-4">
+          <div class="product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=200&fit=crop" class="card-img-top" alt="Watch">
+              <span class="badge bg-danger badge-pos">-15%</span>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <small class="text-muted">Wearables</small>
+              <h6 class="fw-bold mb-1 mt-1">VitalWatch Series 4</h6>
+              <p class="text-muted small mb-2" style="line-height:1.4;">ECG, SpO2, always-on AMOLED, 7-day battery, titanium case</p>
+              <div class="d-flex align-items-center gap-1 star-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+                <span class="text-muted ms-1" style="font-size:.78rem;">(204)</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <span class="fw-bold text-primary fs-5">$229</span>
+                  <small class="text-muted text-decoration-line-through ms-1">$269</small>
+                </div>
+                <a href="product.html" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-cart-plus me-1"></i>Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-sm-6 col-xl-4">
+          <div class="product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&h=200&fit=crop" class="card-img-top" alt="Desktop">
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <small class="text-muted">Desktops</small>
+              <h6 class="fw-bold mb-1 mt-1">QuantumDesk Pro 4K</h6>
+              <p class="text-muted small mb-2" style="line-height:1.4;">Ryzen 9, 32GB DDR5, RTX 4080, 2TB NVMe, liquid-cooled</p>
+              <div class="d-flex align-items-center gap-1 star-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span class="text-muted ms-1" style="font-size:.78rem;">(67)</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fw-bold text-primary fs-5">$2,199</span>
+                <a href="product.html" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-cart-plus me-1"></i>Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-sm-6 col-xl-4">
+          <div class="product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=400&h=200&fit=crop" class="card-img-top" alt="Tablet">
+              <span class="badge bg-info text-dark badge-pos">Staff Pick</span>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="card-body">
+              <small class="text-muted">Tablets</small>
+              <h6 class="fw-bold mb-1 mt-1">SlateAir 12 Ultra</h6>
+              <p class="text-muted small mb-2" style="line-height:1.4;">12.9" Liquid Retina, M3 chip, Apple Pencil support, 5G</p>
+              <div class="d-flex align-items-center gap-1 star-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+                <span class="text-muted ms-1" style="font-size:.78rem;">(156)</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fw-bold text-primary fs-5">$1,099</span>
+                <a href="product.html" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-cart-plus me-1"></i>Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+      <!-- Pagination -->
+      <nav class="mt-5 d-flex justify-content-center" aria-label="Product pagination">
+        <ul class="pagination">
+          <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">…</a></li>
+          <li class="page-item"><a class="page-link" href="#">43</a></li>
+          <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+        </ul>
+      </nav>
+
+    </div><!-- /col-9 -->
+  </div><!-- /row -->
+</div>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-3" style="background:#0a0f1e; color:#adb5bd;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <span class="text-white fw-bold">Nova<span style="color:#4fc3f7;">Tech</span></span>
+        <span class="ms-3 small">&copy; 2026 NovaTech Electronics. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 text-md-end mt-2 mt-md-0">
+        <a href="index.html" class="text-secondary text-decoration-none small me-3">Home</a>
+        <a href="#" class="text-secondary text-decoration-none small me-3">Privacy</a>
+        <a href="#" class="text-secondary text-decoration-none small">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function setActive(el) {
+    document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>

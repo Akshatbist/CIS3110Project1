@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTech – Next-Gen Electronics</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --nt-primary: #0d6efd;
+      --nt-dark:    #0a0f1e;
+      --nt-accent:  #4fc3f7;
+    }
+
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    /* ── Navbar ── */
+    .navbar-brand span { color: var(--nt-accent); }
+
+    /* ── Hero / Jumbotron ── */
+    .hero {
+      background: linear-gradient(135deg, #0a0f1e 0%, #0d2462 60%, #1565c0 100%);
+      color: #fff;
+      padding: 110px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(79,195,247,.15) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(79,195,247,.15);
+      border: 1px solid rgba(79,195,247,.4);
+      color: var(--nt-accent);
+      border-radius: 50px;
+      padding: 5px 18px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .hero p.lead { opacity: .85; max-width: 540px; }
+    .hero-img {
+      filter: drop-shadow(0 20px 60px rgba(13,110,253,.5));
+      max-width: 100%;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    /* ── Stats strip ── */
+    .stats-strip {
+      background: #f8f9fa;
+      border-top: 1px solid #e9ecef;
+      border-bottom: 1px solid #e9ecef;
+    }
+    .stat-item h3 { font-size: 2rem; font-weight: 700; color: var(--nt-primary); }
+
+    /* ── Features ── */
+    .feature-icon {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card {
+      border: 1px solid #e9ecef;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      transition: box-shadow .25s, transform .25s;
+      height: 100%;
+    }
+    .feature-card:hover {
+      box-shadow: 0 12px 40px rgba(13,110,253,.1);
+      transform: translateY(-4px);
+    }
+
+    /* ── Trending products ── */
+    .product-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e9ecef;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .product-card:hover {
+      box-shadow: 0 10px 30px rgba(0,0,0,.1);
+      transform: translateY(-4px);
+    }
+    .product-card img { height: 200px; object-fit: cover; }
+    .badge-sale {
+      position: absolute; top: 12px; left: 12px;
+    }
+
+    /* ── CTA banner ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a0f1e 100%);
+      border-radius: 24px;
+      color: #fff;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #0a0f1e;
+      color: #adb5bd;
+    }
+    footer a { color: #adb5bd; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .footer-brand span { color: var(--nt-accent); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">Nova<span>Tech</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="detail.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="product.html">Featured</a></li>
+        <li class="nav-item"><a class="nav-link" href="checkout.html">Checkout</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <a href="detail.html" class="btn btn-outline-light btn-sm"><i class="bi bi-search me-1"></i>Browse</a>
+        <a href="checkout.html" class="btn btn-outline-light btn-sm position-relative">
+          <i class="bi bi-cart3"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+        </a>
+        <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO / JUMBOTRON ══════════════════════ -->
+<section class="hero">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge"><i class="bi bi-stars me-1"></i> New arrivals — Spring 2026</div>
+        <h1>Electronics Built<br>for the Future.</h1>
+        <p class="lead mt-3 mb-4">
+          Discover cutting-edge laptops, smartphones, accessories, and wearables curated for
+          creators, engineers, and everyday power users.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="detail.html" class="btn btn-primary btn-lg px-4 fw-semibold">
+            Shop Now <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+          <a href="product.html" class="btn btn-outline-light btn-lg px-4">
+            View Featured
+          </a>
+        </div>
+        <div class="d-flex gap-4 mt-5 text-white-50 small">
+          <div><i class="bi bi-shield-check text-info me-1"></i>2-Year Warranty</div>
+          <div><i class="bi bi-truck text-info me-1"></i>Free Shipping</div>
+          <div><i class="bi bi-arrow-repeat text-info me-1"></i>30-Day Returns</div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center d-none d-lg-block">
+        <!-- SVG placeholder representing a sleek laptop -->
+        <svg class="hero-img" width="460" height="300" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- Screen -->
+          <rect x="60" y="20" width="340" height="210" rx="14" ry="14" fill="#1e2a45" stroke="#4fc3f7" stroke-width="2"/>
+          <rect x="74" y="34" width="312" height="182" rx="6" fill="#0d1b3e"/>
+          <!-- Screen content mockup -->
+          <rect x="90" y="50" width="180" height="12" rx="4" fill="#4fc3f7" opacity=".8"/>
+          <rect x="90" y="72" width="120" height="8" rx="4" fill="#90caf9" opacity=".6"/>
+          <rect x="90" y="90" width="100" height="8" rx="4" fill="#90caf9" opacity=".4"/>
+          <rect x="250" y="50" width="120" height="130" rx="8" fill="#1565c0" opacity=".7"/>
+          <rect x="262" y="62" width="96" height="60" rx="4" fill="#0d2462"/>
+          <rect x="90" y="115" width="140" height="8" rx="4" fill="#4fc3f7" opacity=".3"/>
+          <rect x="90" y="133" width="100" height="8" rx="4" fill="#4fc3f7" opacity=".2"/>
+          <rect x="90" y="155" width="80" height="24" rx="6" fill="#0d6efd"/>
+          <!-- Camera dot -->
+          <circle cx="230" cy="28" r="3" fill="#4fc3f7" opacity=".6"/>
+          <!-- Base -->
+          <path d="M40 230 Q40 245 60 245 L400 245 Q420 245 420 230 L400 230 Q400 238 390 238 L70 238 Q60 238 60 230Z" fill="#1e2a45" stroke="#4fc3f7" stroke-width="1.5"/>
+          <rect x="180" y="230" width="100" height="8" rx="4" fill="#2d4a8a"/>
+          <!-- Keyboard hint -->
+          <rect x="75" y="232" width="30" height="5" rx="2" fill="#2d4a8a" opacity=".5"/>
+          <rect x="355" y="232" width="30" height="5" rx="2" fill="#2d4a8a" opacity=".5"/>
+          <!-- Glow -->
+          <ellipse cx="230" cy="280" rx="140" ry="18" fill="#0d6efd" opacity=".25"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ STATS STRIP ═══════════════════════════ -->
+<section class="stats-strip py-4">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3 stat-item">
+        <h3>50K+</h3>
+        <p class="text-muted mb-0 small">Happy Customers</p>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <h3>1,200+</h3>
+        <p class="text-muted mb-0 small">Products</p>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <h3>98%</h3>
+        <p class="text-muted mb-0 small">Satisfaction Rate</p>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <h3>24/7</h3>
+        <p class="text-muted mb-0 small">Expert Support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FEATURES ═════════════════════════════ -->
+<section class="py-6 py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">Why NovaTech</span>
+      <h2 class="fw-bold">Everything you need, nothing you don't.</h2>
+      <p class="text-muted">Built around the needs of modern tech enthusiasts and professionals.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon bg-primary-subtle text-primary">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <h5 class="fw-bold">Fast Shipping</h5>
+          <p class="text-muted mb-0">Same-day dispatch on all in-stock items. Free delivery over $49.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon bg-success-subtle text-success">
+            <i class="bi bi-shield-check-fill"></i>
+          </div>
+          <h5 class="fw-bold">2-Year Warranty</h5>
+          <p class="text-muted mb-0">Every product backed by our comprehensive warranty programme.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon bg-warning-subtle text-warning">
+            <i class="bi bi-headset"></i>
+          </div>
+          <h5 class="fw-bold">Expert Support</h5>
+          <p class="text-muted mb-0">Our tech specialists are online 24/7 to help you choose the right gear.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon bg-info-subtle text-info">
+            <i class="bi bi-arrow-repeat"></i>
+          </div>
+          <h5 class="fw-bold">Easy Returns</h5>
+          <p class="text-muted mb-0">30-day hassle-free returns. No questions, no restocking fees.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TRENDING PRODUCTS ════════════════════ -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">Trending Now</h2>
+        <p class="text-muted mb-0">Most popular picks this week</p>
+      </div>
+      <a href="detail.html" class="btn btn-outline-primary">View All <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      <!-- Product 1 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=200&fit=crop" class="card-img-top" alt="Laptop">
+            <span class="badge bg-danger badge-sale">-20%</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="text-muted small">Laptops</span>
+            <h6 class="fw-bold mt-1">ProBook Ultra X1</h6>
+            <div class="d-flex align-items-center gap-1 small mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <span class="text-muted">(128)</span>
+            </div>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+              <div>
+                <span class="fw-bold text-primary fs-5">$999</span>
+                <small class="text-muted text-decoration-line-through ms-1">$1,249</small>
+              </div>
+              <a href="product.html" class="btn btn-primary btn-sm"><i class="bi bi-cart-plus"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=200&fit=crop" class="card-img-top" alt="Phone">
+            <span class="badge bg-success badge-sale">New</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="text-muted small">Smartphones</span>
+            <h6 class="fw-bold mt-1">NovaSphere 15 Pro</h6>
+            <div class="d-flex align-items-center gap-1 small mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <span class="text-muted">(342)</span>
+            </div>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+              <div>
+                <span class="fw-bold text-primary fs-5">$849</span>
+              </div>
+              <a href="product.html" class="btn btn-primary btn-sm"><i class="bi bi-cart-plus"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=200&fit=crop" class="card-img-top" alt="Headphones">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="text-muted small">Audio</span>
+            <h6 class="fw-bold mt-1">SoundPeak ANC Pro</h6>
+            <div class="d-flex align-items-center gap-1 small mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <span class="text-muted">(89)</span>
+            </div>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+              <div>
+                <span class="fw-bold text-primary fs-5">$299</span>
+                <small class="text-muted text-decoration-line-through ms-1">$349</small>
+              </div>
+              <a href="product.html" class="btn btn-primary btn-sm"><i class="bi bi-cart-plus"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="card product-card h-100">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=200&fit=crop" class="card-img-top" alt="Smartwatch">
+            <span class="badge bg-danger badge-sale">-15%</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="text-muted small">Wearables</span>
+            <h6 class="fw-bold mt-1">VitalWatch Series 4</h6>
+            <div class="d-flex align-items-center gap-1 small mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <span class="text-muted">(204)</span>
+            </div>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+              <div>
+                <span class="fw-bold text-primary fs-5">$229</span>
+                <small class="text-muted text-decoration-line-through ms-1">$269</small>
+              </div>
+              <a href="product.html" class="btn btn-primary btn-sm"><i class="bi bi-cart-plus"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CTA BANNER ═══════════════════════════ -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="cta-banner p-5 text-center">
+      <h2 class="fw-bold mb-2">Ready to upgrade your setup?</h2>
+      <p class="mb-4 opacity-75">Join 50,000+ customers who trust NovaTech for premium electronics.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="detail.html" class="btn btn-light btn-lg fw-semibold px-4">Shop All Products</a>
+        <a href="login.html" class="btn btn-outline-light btn-lg px-4">Create Account</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand fs-4 fw-bold text-white mb-2">Nova<span>Tech</span></div>
+        <p class="small">Your destination for premium, future-ready electronics. Trusted by creators and engineers worldwide.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+          <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+          <a href="#"><i class="bi bi-linkedin fs-5"></i></a>
+          <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2 offset-md-2">
+        <h6 class="text-white fw-semibold mb-3">Shop</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="detail.html">All Products</a></li>
+          <li class="mb-2"><a href="detail.html">Laptops</a></li>
+          <li class="mb-2"><a href="detail.html">Smartphones</a></li>
+          <li class="mb-2"><a href="detail.html">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="text-white fw-semibold mb-3">Support</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#">Help Center</a></li>
+          <li class="mb-2"><a href="#">Track Order</a></li>
+          <li class="mb-2"><a href="#">Returns</a></li>
+          <li class="mb-2"><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h6 class="text-white fw-semibold mb-3">Company</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#">About Us</a></li>
+          <li class="mb-2"><a href="#">Careers</a></li>
+          <li class="mb-2"><a href="#">Press</a></li>
+          <li class="mb-2"><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center small">
+      <span>&copy; 2026 NovaTech Electronics. All rights reserved.</span>
+      <div class="d-flex gap-3 mt-2 mt-md-0">
+        <i class="bi bi-credit-card-2-front fs-5 text-secondary"></i>
+        <i class="bi bi-paypal fs-5 text-secondary"></i>
+        <i class="bi bi-phone fs-5 text-secondary"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

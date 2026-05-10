@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – NovaTech</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background: #f4f6fb; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    .navbar-brand span { color: #4fc3f7; }
+
+    .checkout-header {
+      background: linear-gradient(135deg, #0a0f1e 0%, #0d2462 100%);
+      color: #fff;
+      padding: 48px 0 32px;
+    }
+
+    .step-badge {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem;
+    }
+    .step-line {
+      flex: 1; height: 2px; background: #dee2e6; margin: 0 8px;
+      align-self: center;
+    }
+    .step-line.done { background: #0d6efd; }
+
+    .section-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.75rem;
+      border: 1px solid #e9ecef;
+      margin-bottom: 1.25rem;
+    }
+    .section-card h5 {
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid #f1f3f5;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .section-card h5 i { color: #0d6efd; }
+
+    .form-label { font-weight: 500; font-size: .88rem; color: #495057; }
+    .form-control:focus, .form-select:focus {
+      border-color: #86b7fe;
+      box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+    }
+
+    /* Payment method tabs */
+    .payment-option {
+      border: 2px solid #dee2e6;
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      text-align: center;
+    }
+    .payment-option:hover { border-color: #0d6efd; background: #f0f6ff; }
+    .payment-option.selected { border-color: #0d6efd; background: #e8f0fe; }
+    .payment-option i { font-size: 1.5rem; display: block; margin-bottom: .3rem; }
+
+    /* Order summary */
+    .order-summary {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e9ecef;
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+    .order-summary-header {
+      background: linear-gradient(135deg, #0a0f1e 0%, #0d2462 100%);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+    }
+    .order-item img {
+      width: 58px; height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .divider { border-color: #f0f2f5; }
+
+    .secure-badge {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 10px;
+      padding: .6rem 1rem;
+      font-size: .8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">Nova<span>Tech</span></a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="detail.html" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Continue Shopping
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="checkout-header">
+  <div class="container">
+    <h1 class="fs-3 fw-bold mb-4">Secure Checkout</h1>
+    <!-- Progress Steps -->
+    <div class="d-flex align-items-center">
+      <div class="d-flex flex-column align-items-center">
+        <div class="step-badge bg-primary text-white">1</div>
+        <small class="text-white-50 mt-1" style="font-size:.72rem;">Details</small>
+      </div>
+      <div class="step-line done"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div class="step-badge bg-primary text-white">2</div>
+        <small class="text-white-50 mt-1" style="font-size:.72rem;">Shipping</small>
+      </div>
+      <div class="step-line"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div class="step-badge bg-secondary text-white">3</div>
+        <small class="text-white-50 mt-1" style="font-size:.72rem;">Payment</small>
+      </div>
+      <div class="step-line"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div class="step-badge bg-secondary text-white">4</div>
+        <small class="text-white-50 mt-1" style="font-size:.72rem;">Review</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- LEFT: FORMS -->
+    <div class="col-lg-7">
+
+      <!-- ── Contact Info ── -->
+      <div class="section-card">
+        <h5><i class="bi bi-person-circle"></i> Contact Information</h5>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label">First Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="John" required />
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Last Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Doe" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email Address <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" class="form-control" placeholder="john.doe@example.com" required />
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Phone Number</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+              <input type="tel" class="form-control" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-text">For delivery updates only. We'll never share your number.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Shipping Address ── -->
+      <div class="section-card">
+        <h5><i class="bi bi-geo-alt"></i> Shipping Address</h5>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Street Address <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="123 Main Street" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Apartment, suite, etc.</label>
+            <input type="text" class="form-control" placeholder="Apt 4B, Floor 2..." />
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">City <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="New York" required />
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">State <span class="text-danger">*</span></label>
+            <select class="form-select" required>
+              <option value="" selected disabled>Select</option>
+              <option>NY</option><option>CA</option><option>TX</option>
+              <option>FL</option><option>IL</option><option>WA</option>
+              <option>MA</option><option>CO</option><option>GA</option>
+            </select>
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">ZIP Code <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="10001" maxlength="5" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Country</label>
+            <select class="form-select">
+              <option selected>United States</option>
+              <option>Canada</option>
+              <option>United Kingdom</option>
+              <option>Australia</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="saveAddress" checked />
+              <label class="form-check-label" for="saveAddress">Save this address to my account</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Shipping Method ── -->
+      <div class="section-card">
+        <h5><i class="bi bi-truck"></i> Shipping Method</h5>
+        <div class="d-flex flex-column gap-2">
+          <label class="d-flex align-items-center justify-content-between border rounded-3 p-3 cursor-pointer" style="cursor:pointer;">
+            <div class="d-flex align-items-center gap-3">
+              <input class="form-check-input mt-0" type="radio" name="shipping" checked />
+              <div>
+                <div class="fw-semibold">Standard Shipping</div>
+                <small class="text-muted">Arrives in 5–7 business days</small>
+              </div>
+            </div>
+            <span class="text-success fw-semibold">Free</span>
+          </label>
+          <label class="d-flex align-items-center justify-content-between border rounded-3 p-3" style="cursor:pointer;">
+            <div class="d-flex align-items-center gap-3">
+              <input class="form-check-input mt-0" type="radio" name="shipping" />
+              <div>
+                <div class="fw-semibold">Express Shipping</div>
+                <small class="text-muted">Arrives in 2–3 business days</small>
+              </div>
+            </div>
+            <span class="fw-semibold">$9.99</span>
+          </label>
+          <label class="d-flex align-items-center justify-content-between border rounded-3 p-3" style="cursor:pointer;">
+            <div class="d-flex align-items-center gap-3">
+              <input class="form-check-input mt-0" type="radio" name="shipping" />
+              <div>
+                <div class="fw-semibold">Overnight Delivery</div>
+                <small class="text-muted">Arrives next business day by 12 PM</small>
+              </div>
+            </div>
+            <span class="fw-semibold">$24.99</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- ── Payment ── -->
+      <div class="section-card">
+        <h5><i class="bi bi-credit-card"></i> Payment Details</h5>
+
+        <!-- Payment method picker -->
+        <div class="row g-2 mb-4">
+          <div class="col-4">
+            <div class="payment-option selected" onclick="selectPayment(this)">
+              <i class="bi bi-credit-card-2-front text-primary"></i>
+              <small class="fw-semibold">Card</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="payment-option" onclick="selectPayment(this)">
+              <i class="bi bi-paypal text-primary"></i>
+              <small class="fw-semibold">PayPal</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="payment-option" onclick="selectPayment(this)">
+              <i class="bi bi-phone text-primary"></i>
+              <small class="fw-semibold">Apple Pay</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card form -->
+        <div id="cardForm">
+          <div class="mb-3">
+            <label class="form-label">Cardholder Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="John Doe" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Card Number <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+              <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required />
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label">Expiry Date <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" placeholder="MM / YY" maxlength="7" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label">CVV <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <input type="text" class="form-control" placeholder="123" maxlength="4" required />
+                <span class="input-group-text" title="3–4 digits on back of card">
+                  <i class="bi bi-question-circle text-muted"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="saveCard" />
+            <label class="form-check-label" for="saveCard">Save card for future purchases</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Coupon ── -->
+      <div class="section-card">
+        <h5><i class="bi bi-ticket-perforated"></i> Coupon / Promo Code</h5>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Enter coupon code (e.g. NOVA20)" />
+          <button class="btn btn-outline-primary" type="button">Apply</button>
+        </div>
+      </div>
+
+    </div><!-- /col-7 -->
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="col-lg-5">
+      <div class="order-summary shadow-sm">
+        <div class="order-summary-header">
+          <h5 class="mb-0 fw-bold"><i class="bi bi-bag-check me-2"></i>Order Summary</h5>
+          <small class="opacity-75">3 items</small>
+        </div>
+        <div class="p-3">
+
+          <!-- Item 1 -->
+          <div class="d-flex align-items-center gap-3 py-3">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&h=100&fit=crop" class="order-item img" alt="Laptop" style="width:58px;height:58px;object-fit:cover;border-radius:10px;" />
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style="font-size:.65rem;">1</span>
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-semibold" style="font-size:.9rem;">ProBook Ultra X1</div>
+              <small class="text-muted">Space Gray · 16GB RAM · 512GB SSD</small>
+            </div>
+            <div class="fw-bold text-nowrap">$999.00</div>
+          </div>
+          <hr class="divider my-0" />
+
+          <!-- Item 2 -->
+          <div class="d-flex align-items-center gap-3 py-3">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop" class="order-item img" alt="Headphones" style="width:58px;height:58px;object-fit:cover;border-radius:10px;" />
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style="font-size:.65rem;">1</span>
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-semibold" style="font-size:.9rem;">SoundPeak ANC Pro</div>
+              <small class="text-muted">Midnight Black</small>
+            </div>
+            <div class="fw-bold text-nowrap">$299.00</div>
+          </div>
+          <hr class="divider my-0" />
+
+          <!-- Item 3 -->
+          <div class="d-flex align-items-center gap-3 py-3">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop" alt="Watch" style="width:58px;height:58px;object-fit:cover;border-radius:10px;" />
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style="font-size:.65rem;">1</span>
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-semibold" style="font-size:.9rem;">VitalWatch Series 4</div>
+              <small class="text-muted">Silver · 44mm</small>
+            </div>
+            <div class="fw-bold text-nowrap">$229.00</div>
+          </div>
+          <hr class="divider my-0" />
+
+          <!-- Totals -->
+          <div class="pt-3 px-1">
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">Subtotal (3 items)</span>
+              <span>$1,527.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">Shipping</span>
+              <span class="text-success fw-semibold">Free</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">Estimated Tax (8.875%)</span>
+              <span>$135.52</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small text-success">
+              <span>Promo Discount</span>
+              <span>−$0.00</span>
+            </div>
+            <hr class="divider" />
+            <div class="d-flex justify-content-between fw-bold fs-5 mb-1">
+              <span>Total</span>
+              <span>$1,662.52</span>
+            </div>
+            <small class="text-muted">Including $135.52 in taxes</small>
+          </div>
+
+          <!-- Place order btn -->
+          <div class="pt-4 pb-2">
+            <button class="btn btn-primary w-100 btn-lg fw-semibold" type="button"
+              onclick="alert('Order placed successfully! 🎉 Thank you for shopping with NovaTech.')">
+              <i class="bi bi-lock-fill me-2"></i>Place Order · $1,662.52
+            </button>
+            <div class="secure-badge text-center mt-3">
+              <i class="bi bi-shield-lock-fill text-success me-1"></i>
+              256-bit SSL encryption · PCI DSS Compliant
+            </div>
+          </div>
+
+          <!-- Accepted payments -->
+          <div class="text-center pb-3 pt-2">
+            <small class="text-muted">Accepted payments</small>
+            <div class="d-flex justify-content-center gap-3 mt-2 fs-4 text-secondary">
+              <i class="bi bi-credit-card-2-front" title="Visa / Mastercard"></i>
+              <i class="bi bi-paypal" title="PayPal"></i>
+              <i class="bi bi-phone" title="Apple Pay"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /col-5 -->
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="py-4" style="background:#0a0f1e; color:#adb5bd;">
+  <div class="container text-center small">
+    <span>&copy; 2026 NovaTech Electronics. &nbsp;|&nbsp;
+      <a href="#" class="text-secondary">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="#" class="text-secondary">Terms of Service</a>
+    </span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function selectPayment(el) {
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  // Format card number with spaces
+  const cardInput = document.querySelector('input[placeholder="1234 5678 9012 3456"]');
+  if (cardInput) {
+    cardInput.addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').substring(0, 16);
+      this.value = v.replace(/(.{4})/g, '$1 ').trim();
+    });
+  }
+</script>
+</body>
+</html>

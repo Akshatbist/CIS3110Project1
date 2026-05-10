@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – NovaTech</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #0a0f1e;
+    }
+
+    /* Animated background */
+    .bg-animated {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-animated::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(13,110,253,.25) 0%, transparent 70%);
+      top: -150px; right: -150px;
+      animation: pulse 8s ease-in-out infinite;
+    }
+    .bg-animated::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(79,195,247,.15) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      animation: pulse 8s ease-in-out infinite 4s;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: .6; }
+      50%      { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Content layout */
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    /* Left panel – branding */
+    .brand-panel {
+      background: linear-gradient(160deg, #0d2462 0%, #0a0f1e 100%);
+      color: #fff;
+      padding: 3rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand-panel .logo { font-size: 1.8rem; font-weight: 800; }
+    .brand-panel .logo span { color: #4fc3f7; }
+
+    .testimonial-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .feature-item .icon-box {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Right panel – form */
+    .form-panel {
+      background: #fff;
+      padding: 3rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-panel h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: .3rem; }
+
+    /* Social login buttons */
+    .social-btn {
+      border: 1.5px solid #dee2e6;
+      border-radius: 10px;
+      padding: .65rem 1rem;
+      background: #fff;
+      font-weight: 600;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      width: 100%;
+    }
+    .social-btn:hover { background: #f8f9fa; border-color: #adb5bd; }
+
+    /* Divider */
+    .divider-text {
+      position: relative;
+      text-align: center;
+      color: #adb5bd;
+      font-size: .8rem;
+      margin: 1.25rem 0;
+    }
+    .divider-text::before,
+    .divider-text::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: calc(50% - 30px);
+      height: 1px;
+      background: #e9ecef;
+    }
+    .divider-text::before { left: 0; }
+    .divider-text::after  { right: 0; }
+
+    /* Form inputs */
+    .form-label { font-weight: 600; font-size: .87rem; color: #374151; }
+    .form-control {
+      border-radius: 10px;
+      border: 1.5px solid #dee2e6;
+      padding: .65rem 1rem;
+      font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 3px rgba(13,110,253,.12);
+    }
+    .input-group .form-control { border-radius: 10px 0 0 10px; }
+    .input-group .input-group-text {
+      border-radius: 0 10px 10px 0;
+      border: 1.5px solid #dee2e6;
+      border-left: none;
+      background: #f8f9fa;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border-radius: 10px;
+      padding: .75rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Password strength */
+    .strength-bar {
+      height: 4px;
+      border-radius: 4px;
+      background: #e9ecef;
+      overflow: hidden;
+      margin-top: .4rem;
+    }
+    .strength-fill {
+      height: 100%;
+      border-radius: 4px;
+      width: 0%;
+      transition: width .3s, background .3s;
+    }
+
+    /* Remember & forgot row */
+    .form-check-input:checked { background-color: #0d6efd; border-color: #0d6efd; }
+
+    /* Sign-up toggle */
+    #signupSection { display: none; }
+    #signupSection.show { display: block; }
+
+    /* Responsive: stack panels */
+    @media (max-width: 991.98px) {
+      .brand-panel { display: none; }
+      .form-panel { padding: 2.5rem 2rem; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <!-- ═══ LEFT: BRAND PANEL ═══ -->
+  <div class="brand-panel col-lg-5 d-none d-lg-flex">
+    <div>
+      <!-- Logo -->
+      <div class="logo mb-4">Nova<span>Tech</span></div>
+      <h2 class="fs-3 fw-bold mb-2">Your tech, your way.</h2>
+      <p class="opacity-75 mb-4">Access your orders, wishlists, exclusive deals, and expert support — all in one place.</p>
+
+      <!-- Features -->
+      <div class="feature-item">
+        <div class="icon-box"><i class="bi bi-lightning-charge-fill text-warning"></i></div>
+        <div>
+          <div class="fw-semibold">Exclusive Member Deals</div>
+          <small class="opacity-60">Up to 40% off on selected products every week.</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-box"><i class="bi bi-truck text-info"></i></div>
+        <div>
+          <div class="fw-semibold">Priority Shipping</div>
+          <small class="opacity-60">Members get free express delivery on all orders.</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-box"><i class="bi bi-headset text-success"></i></div>
+        <div>
+          <div class="fw-semibold">Dedicated Support</div>
+          <small class="opacity-60">Jump the queue — members get priority 24/7 support.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial -->
+    <div class="testimonial-card mt-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="user" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" />
+        <div>
+          <div class="fw-semibold">Sofia R.</div>
+          <div style="font-size:.78rem;opacity:.6;">Software Engineer</div>
+        </div>
+        <div class="ms-auto text-warning small">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+        </div>
+      </div>
+      <p style="font-size:.85rem;opacity:.8;font-style:italic;" class="mb-0">
+        "NovaTech has the best selection of developer gear I've found online. The member discounts paid for themselves in my first order."
+      </p>
+    </div>
+
+    <!-- Bottom trust indicators -->
+    <div class="d-flex gap-4 mt-4 small opacity-60">
+      <span><i class="bi bi-shield-check me-1"></i>SSL Secured</span>
+      <span><i class="bi bi-people me-1"></i>50K+ members</span>
+      <span><i class="bi bi-star me-1"></i>4.9 rated</span>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT: FORM PANEL ═══ -->
+  <div class="form-panel col-lg-7 col-12">
+
+    <!-- Mobile logo -->
+    <div class="d-lg-none mb-4 text-center">
+      <span class="fw-bold fs-3">Nova<span style="color:#0d6efd;">Tech</span></span>
+    </div>
+
+    <!-- Tab toggle -->
+    <div class="d-flex rounded-3 border p-1 mb-4" style="background:#f8f9fa;">
+      <button id="signinTab" class="btn btn-primary flex-fill rounded-2 fw-semibold" onclick="showTab('signin')">Sign In</button>
+      <button id="signupTab" class="btn btn-light flex-fill rounded-2 fw-semibold" onclick="showTab('signup')">Create Account</button>
+    </div>
+
+    <!-- ── Sign In ── -->
+    <div id="signinSection">
+      <h2>Welcome back</h2>
+      <p class="text-muted mb-4">Sign in to access your NovaTech account.</p>
+
+      <!-- Social login -->
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <button class="social-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+        </div>
+        <div class="col-6">
+          <button class="social-btn">
+            <i class="bi bi-apple fs-5"></i>
+            Continue with Apple
+          </button>
+        </div>
+      </div>
+
+      <div class="divider-text">or sign in with email</div>
+
+      <!-- Email & Password form -->
+      <form onsubmit="handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-group">
+            <input type="email" class="form-control" id="email" placeholder="you@example.com" required />
+            <span class="input-group-text"><i class="bi bi-envelope text-muted"></i></span>
+          </div>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="password" placeholder="Enter your password" required />
+            <span class="input-group-text" onclick="togglePass('password', this)">
+              <i class="bi bi-eye text-muted"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mb-4 mt-2">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="remember" />
+            <label class="form-check-label small" for="remember">Keep me signed in</label>
+          </div>
+          <a href="#" class="small text-primary text-decoration-none fw-semibold">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+        </button>
+
+        <p class="text-center text-muted small mb-0">
+          Don't have an account?
+          <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="showTab('signup'); return false;">Create one free</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- ── Sign Up ── -->
+    <div id="signupSection">
+      <h2>Create your account</h2>
+      <p class="text-muted mb-4">Join 50,000+ members and start saving today.</p>
+
+      <!-- Social sign-up -->
+      <button class="social-btn mb-3">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84z"/></svg>
+        Sign up with Google
+      </button>
+
+      <div class="divider-text">or fill in your details</div>
+
+      <form onsubmit="handleSignup(event)">
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label" for="firstName">First Name</label>
+            <input type="text" class="form-control" id="firstName" placeholder="John" required />
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="lastName">Last Name</label>
+            <input type="text" class="form-control" id="lastName" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="newEmail">Email Address</label>
+          <div class="input-group">
+            <input type="email" class="form-control" id="newEmail" placeholder="you@example.com" required />
+            <span class="input-group-text"><i class="bi bi-envelope text-muted"></i></span>
+          </div>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label" for="newPassword">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="newPassword" placeholder="Create a strong password"
+              oninput="checkStrength(this.value)" required />
+            <span class="input-group-text" onclick="togglePass('newPassword', this)">
+              <i class="bi bi-eye text-muted"></i>
+            </span>
+          </div>
+          <div class="strength-bar mt-2"><div class="strength-fill" id="strengthFill"></div></div>
+          <small class="text-muted" id="strengthLabel">Enter a password</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="confirmPass">Confirm Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="confirmPass" placeholder="Repeat your password" required />
+            <span class="input-group-text" onclick="togglePass('confirmPass', this)">
+              <i class="bi bi-eye text-muted"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="terms" required />
+          <label class="form-check-label small" for="terms">
+            I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+          </label>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="newsletter" checked />
+          <label class="form-check-label small" for="newsletter">
+            Send me exclusive deals and product launches
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3">
+          <i class="bi bi-person-plus me-2"></i>Create Account
+        </button>
+
+        <p class="text-center text-muted small mb-0">
+          Already have an account?
+          <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="showTab('signin'); return false;">Sign in</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Back link -->
+    <div class="text-center mt-4">
+      <a href="index.html" class="text-muted small text-decoration-none">
+        <i class="bi bi-arrow-left me-1"></i>Back to NovaTech
+      </a>
+    </div>
+
+  </div><!-- /form-panel -->
+</div><!-- /login-wrapper -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function showTab(tab) {
+    const isSignin = tab === 'signin';
+    document.getElementById('signinSection').style.display = isSignin ? 'block' : 'none';
+    document.getElementById('signupSection').style.display = isSignin ? 'none' : 'block';
+    document.getElementById('signinTab').className = isSignin
+      ? 'btn btn-primary flex-fill rounded-2 fw-semibold'
+      : 'btn btn-light flex-fill rounded-2 fw-semibold';
+    document.getElementById('signupTab').className = isSignin
+      ? 'btn btn-light flex-fill rounded-2 fw-semibold'
+      : 'btn btn-primary flex-fill rounded-2 fw-semibold';
+  }
+
+  function togglePass(id, btn) {
+    const inp = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.className = 'bi bi-eye-slash text-muted';
+    } else {
+      inp.type = 'password';
+      icon.className = 'bi bi-eye text-muted';
+    }
+  }
+
+  function checkStrength(val) {
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = [
+      { w: '0%',   c: '#dc3545', t: 'Too short' },
+      { w: '25%',  c: '#dc3545', t: 'Weak' },
+      { w: '50%',  c: '#fd7e14', t: 'Fair' },
+      { w: '75%',  c: '#ffc107', t: 'Good' },
+      { w: '100%', c: '#198754', t: 'Strong 💪' },
+    ];
+    const lvl = levels[val.length === 0 ? 0 : score];
+    fill.style.width = lvl.w;
+    fill.style.background = lvl.c;
+    label.textContent = val.length === 0 ? 'Enter a password' : lvl.t;
+    label.style.color = lvl.c;
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    alert('✅ Signed in successfully! Welcome back to NovaTech.');
+    window.location.href = 'index.html';
+  }
+
+  function handleSignup(e) {
+    e.preventDefault();
+    const p1 = document.getElementById('newPassword').value;
+    const p2 = document.getElementById('confirmPass').value;
+    if (p1 !== p2) { alert('Passwords do not match. Please try again.'); return; }
+    alert('🎉 Account created! Welcome to NovaTech.');
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>
